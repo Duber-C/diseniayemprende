@@ -1,6 +1,6 @@
 import type { Superficie } from "./mockup";
 
-export type ProductoId = "mug" | "camiseta" | "termo" | "gorra" | "cojin" | "cuaderno";
+export type ProductoId = "mug" | "camiseta" | "termo" | "cuaderno";
 
 export type Producto = {
   id: ProductoId;
@@ -56,24 +56,6 @@ export const PRODUCTOS: Producto[] = [
     area: { w: 7, h: 13 },
     superficie: { tipo: "cilindro", cx: [501, 501], r: [140, 140], y: [350, 850], comba: [6, 12], angulo: 1.0 },
     colorInicial: "lila",
-  },
-  {
-    id: "gorra",
-    titulo: "Gorras Creativas",
-    nombre: "Gorra",
-    texto: "Un toque de estilo para cualquier ocasión con diseños que te hacen destacar.",
-    area: { w: 11, h: 5.5 },
-    superficie: { tipo: "cilindro", cx: [455, 462], r: [205, 232], y: [325, 438], comba: [32, 58], angulo: 0.62 },
-    colorInicial: "crema",
-  },
-  {
-    id: "cojin",
-    titulo: "Cojines y Bolsos",
-    nombre: "Cojín",
-    texto: "Regalos únicos que llenan de alegría tu hogar con diseños artesanales.",
-    area: { w: 38, h: 34 },
-    superficie: { tipo: "plano", p: [[165, 205], [848, 200], [872, 822], [140, 826]] },
-    colorInicial: "crema",
   },
   {
     id: "cuaderno",

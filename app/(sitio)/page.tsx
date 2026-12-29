@@ -54,19 +54,19 @@ export default async function Inicio() {
 
       <section id="productos" className="contenedor pb-16 lg:pb-24">
         <h2 className="mb-10 text-4xl sm:text-5xl">Nuestros productos</h2>
-        <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {PRODUCTOS.map((p) => (
-            <li key={p.id} className="group relative">
+            <li key={p.id} className="group relative flex flex-col">
               <Image
                 src={`/fotos/${p.id}.webp`}
                 alt=""
                 width={900}
                 height={900}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 className="aspect-square w-full rounded-[36px] object-cover"
               />
               <h3 className="mt-5 text-2xl">{p.titulo}</h3>
-              <p className="mb-3 mt-2 text-tinta">{p.texto}</p>
+              <p className="mb-4 mt-2 flex-1 text-tinta">{p.texto}</p>
               <Link
                 href={`/disenar?producto=${p.id}`}
                 aria-label={`Quiero personalizar: ${p.titulo}`}

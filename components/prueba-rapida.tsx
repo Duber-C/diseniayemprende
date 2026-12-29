@@ -10,7 +10,7 @@ export function PruebaRapida() {
   const [producto, setProducto] = useState(PRODUCTOS[1]);
   const [ejemplo, setEjemplo] = useState("sol");
   const [color, setColor] = useState<string>("lila");
-  const capas = useMemo(() => [capaEjemplo(ejemplo, producto.id === "gorra" ? 0.4 : 0.78)], [ejemplo, producto]);
+  const capas = useMemo(() => [capaEjemplo(ejemplo, 0.78)], [ejemplo]);
 
   return (
     <section className="bg-lila">

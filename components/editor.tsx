@@ -170,7 +170,7 @@ function Mesa({ inicial }: { inicial: Trabajo }) {
     : 0;
 
   return (
-    <div className="contenedor grid gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:py-8">
+    <div className="contenedor grid grid-cols-1 gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:py-8">
       <h1 className="sr-only">Diseña tu {producto.nombre.toLowerCase()}</h1>
 
       <section
@@ -244,10 +244,10 @@ function Mesa({ inicial }: { inicial: Trabajo }) {
         </div>
       </section>
 
-      <section aria-label="Herramientas" className="grid min-w-0 content-start gap-7 rounded-[32px] bg-white p-5 sm:p-7">
+      <section aria-label="Herramientas" className="grid min-w-0 grid-cols-1 content-start gap-7 rounded-[32px] bg-white p-5 sm:p-7">
         <fieldset>
           <legend className="mb-2 font-semibold">Producto</legend>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {PRODUCTOS.map((p) => (
               <button
                 key={p.id}
@@ -313,7 +313,7 @@ function Mesa({ inicial }: { inicial: Trabajo }) {
         </div>
 
         {capas.length > 0 && (
-          <ul className="grid gap-2" aria-label="Elementos del diseño">
+          <ul className="grid grid-cols-1 gap-2" aria-label="Elementos del diseño">
             {capas.map((c) => (
               <li key={c.id} className={`rounded-2xl ${c.id === activa ? "bg-lila" : "bg-lila-claro"}`}>
                 <div className="flex items-center">

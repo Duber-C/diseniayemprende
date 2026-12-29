@@ -229,7 +229,7 @@ export async function esquinas(capa: Capa, area: { w: number; h: number }): Prom
   });
 }
 
-/** Reduce la capa si no cabe en el área (por ejemplo, al pasar de camiseta a gorra). */
+/** Reduce la capa si no cabe en el área (por ejemplo, un dibujo muy alto). */
 export async function ajustarAlArea(capa: Capa, area: { w: number; h: number }): Promise<Capa> {
   const maximo = (0.85 * area.h) / ((await proporcion(capa)) * area.w);
   return capa.ancho > maximo ? { ...capa, ancho: maximo } : capa;
