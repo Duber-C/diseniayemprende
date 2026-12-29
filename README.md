@@ -25,7 +25,7 @@ Sin Supabase, la configuración, la encuesta y sus respuestas se guardan en `.da
 | --- | --- |
 | Editor, subida de imágenes y mockup | Real. Todo ocurre en el navegador; las imágenes no se suben a ningún servidor |
 | Enlaces y precios desde `/admin` | Real, en Supabase |
-| Encuesta (`/encuesta`), sus preguntas y respuestas (`/admin/encuesta`) | Real, en Supabase |
+| Encuesta (`/encuesta`), sus preguntas (`/admin/encuesta`) y respuestas (`/admin/encuesta/respuestas`) | Real, en Supabase |
 | Membresía, pagos, pedidos y sus estados | Simulado, en `localStorage` e IndexedDB (`lib/demo-store.ts`) |
 
 ## Dónde está cada cosa

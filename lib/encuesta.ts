@@ -169,3 +169,17 @@ export function validarRespuestas(
   }
   return Object.keys(errores).length ? { ok: false, errores } : { ok: true, respuestas };
 }
+
+/** Cuántas personas eligieron cada opción. Las opciones que ya no existen se cuentan si alguien las eligió. */
+export function contar(p: Pregunta, envios: Envio[]) {
+  const conteo = new Map(p.opciones.map((o) => [o, 0]));
+  let total = 0;
+  for (const envio of envios) {
+    const r = envio.respuestas.find((x) => x.id === p.id);
+    if (!r || !conOpciones(r.tipo)) continue;
+    total++;
+    for (const v of r.valores) conteo.set(v, (conteo.get(v) ?? 0) + 1);
+  }
+  const opciones = [...conteo].map(([texto, n]) => ({ texto, n, porcentaje: total ? Math.round((n / total) * 100) : 0 }));
+  return { total, opciones };
+}
