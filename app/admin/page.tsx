@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { esAdmin, hayContrasena } from "@/lib/session";
-import { almacen, leerConfig } from "@/lib/settings";
+import { leerConfig } from "@/lib/settings";
 import { Suspense } from "react";
 import { salir } from "./actions";
+import { AvisoAlmacen, ErrorSupabase } from "./avisos";
 import { ConfigForm, EntrarForm } from "./forms";
 
 export const metadata: Metadata = { title: "Administración", robots: { index: false, follow: false } };
@@ -42,34 +43,22 @@ async function Admin() {
     (config) => ({ config, error: null }),
     (e: unknown) => ({ config: null, error: e instanceof Error ? e.message : String(e) }),
   );
-  const donde = almacen();
   return (
     <main className="min-h-dvh bg-lila-claro">
       <div className="mx-auto grid max-w-3xl gap-6 px-4 py-8 sm:py-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-4xl sm:text-5xl">Configuración</h1>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/encuesta" className="boton boton-lleno">Encuesta</Link>
             <Link href="/" className="boton boton-borde">Ver el sitio</Link>
             <form action={salir}><button className="boton hover:bg-lila">Salir</button></form>
           </div>
         </div>
-        {donde !== "supabase" && (
-          <p className="rounded-2xl bg-sol px-5 py-4 font-medium">
-            {donde === "local"
-              ? "Supabase no está conectado: los cambios se guardan en un archivo de este computador."
-              : "Supabase no está conectado: los cambios no se podrán guardar. Agrega SUPABASE_URL y SUPABASE_SECRET_KEY en Vercel."}
-          </p>
-        )}
+        <AvisoAlmacen />
         {r.config ? (
           <ConfigForm config={r.config} />
         ) : (
-          <div role="alert" className="rounded-[28px] bg-white p-7">
-            <h2 className="text-2xl">No se pudo leer Supabase</h2>
-            <p className="mt-3 text-tinta">
-              Revisa que ejecutaste la migración de <code>supabase/migrations</code> y que las variables son correctas.
-            </p>
-            <p className="mt-3 break-words text-sm">{r.error}</p>
-          </div>
+          <ErrorSupabase error={r.error} />
         )}
       </div>
     </main>

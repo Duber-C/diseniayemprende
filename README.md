@@ -10,11 +10,11 @@ cp .env.example .env.local   # pon al menos ADMIN_PASSWORD
 npm run dev
 ```
 
-Sin Supabase, `/admin` guarda en `.data/settings.json` (solo local).
+Sin Supabase, la configuración, la encuesta y sus respuestas se guardan en `.data/` (solo local).
 
 ## Publicar
 
-1. Crea un proyecto en Supabase y ejecuta `supabase/migrations/20261228000000_site_settings.sql` en el SQL Editor.
+1. Crea un proyecto en Supabase y ejecuta, en orden, los archivos de `supabase/migrations` en el SQL Editor.
 2. Importa el repositorio en Vercel y agrega estas variables: `ADMIN_PASSWORD`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`.
    Márcalas como *Sensitive* y vuelve a desplegar si las cambias.
 3. Entra a `/admin` y completa Instagram, Facebook, WhatsApp y precios.
@@ -24,7 +24,8 @@ Sin Supabase, `/admin` guarda en `.data/settings.json` (solo local).
 | Parte | Estado |
 | --- | --- |
 | Editor, subida de imágenes y mockup | Real. Todo ocurre en el navegador; las imágenes no se suben a ningún servidor |
-| Enlaces, encuesta y precios desde `/admin` | Real, en Supabase |
+| Enlaces y precios desde `/admin` | Real, en Supabase |
+| Encuesta (`/encuesta`), sus preguntas y respuestas (`/admin/encuesta`) | Real, en Supabase |
 | Membresía, pagos, pedidos y sus estados | Simulado, en `localStorage` e IndexedDB (`lib/demo-store.ts`) |
 
 ## Dónde está cada cosa
@@ -32,4 +33,5 @@ Sin Supabase, `/admin` guarda en `.data/settings.json` (solo local).
 - `lib/products.ts`: productos, colores y área imprimible sobre cada foto.
 - `lib/mockup.ts`: motor que imprime el diseño siguiendo la curva y las sombras del producto.
 - `lib/config.ts`: valores iniciales y validación de lo que se edita en `/admin`.
+- `lib/encuesta.ts`: preguntas iniciales y validación de la encuesta.
 - `public/mockups`: foto base y mapa de sombras de cada producto (1000 × 1000).

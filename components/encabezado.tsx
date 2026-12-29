@@ -7,7 +7,7 @@ const ENLACES = [
   ["/#productos", "Productos"],
   ["/#como-funciona", "Cómo funciona"],
   ["/#membresias", "Membresías"],
-  ["/#encuesta", "Encuesta"],
+  ["/encuesta", "Encuesta"],
   ["/mi-cuenta", "Mi cuenta"],
 ];
 

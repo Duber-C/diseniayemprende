@@ -5,9 +5,10 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DEFAULT_CONFIG, validarConfig, type SiteConfig } from "./config";
 
-const ARCHIVO_LOCAL = path.join(process.cwd(), ".data", "settings.json");
+export const CARPETA_LOCAL = path.join(process.cwd(), ".data");
+const ARCHIVO_LOCAL = path.join(CARPETA_LOCAL, "settings.json");
 
-function supabase() {
+export function supabase() {
   const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
   const llave = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !llave) return null;
@@ -76,6 +77,6 @@ export async function guardarConfig(config: SiteConfig) {
     return;
   }
   if (almacen() === "ninguno") throw new Error("Supabase no está configurado en Vercel.");
-  await mkdir(path.dirname(ARCHIVO_LOCAL), { recursive: true });
+  await mkdir(CARPETA_LOCAL, { recursive: true });
   await writeFile(ARCHIVO_LOCAL, JSON.stringify(config, null, 2));
 }

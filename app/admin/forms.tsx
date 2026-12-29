@@ -52,11 +52,6 @@ export function ConfigForm({ config }: { config: SiteConfig }) {
       </section>
 
       <section className="grid gap-5 rounded-[28px] bg-white p-6 sm:p-8">
-        <h2 className="text-2xl">Encuesta</h2>
-        {campo("encuestaUrl", "Enlace de Google Forms", config.encuestaUrl, { tipo: "url" })}
-      </section>
-
-      <section className="grid gap-5 rounded-[28px] bg-white p-6 sm:p-8">
         <h2 className="text-2xl">Precios</h2>
         {campo("precioImpresion", "Costo fijo por producto (COP)", config.precioImpresion, { tipo: "numero", ayuda: "Lo que paga quien no tiene membresía o ya usó sus impresiones." })}
         {config.planes.map((p) => (

@@ -17,12 +17,10 @@ export function Pie({ config }: { config: SiteConfig }) {
             ["/#productos", "Productos"],
             ["/#membresias", "Membresías"],
             ["/mi-cuenta", "Mi cuenta"],
+            ["/encuesta", "Encuesta"],
           ].map(([href, t]) => (
             <Link key={href} href={href} className="py-2 hover:underline">{t}</Link>
           ))}
-          <a href={config.encuestaUrl} target="_blank" rel="noopener noreferrer" className="py-2 hover:underline">
-            Encuesta
-          </a>
         </nav>
         <RedesIconos config={config} />
       </div>

@@ -16,7 +16,6 @@ export type SiteConfig = {
   tiktok: string;
   whatsappNumero: string;
   whatsappMensaje: string;
-  encuestaUrl: string;
   precioImpresion: number;
   planes: Plan[];
 };
@@ -27,7 +26,6 @@ export const DEFAULT_CONFIG: SiteConfig = {
   tiktok: "",
   whatsappNumero: "",
   whatsappMensaje: "¡Hola! Quiero personalizar un producto con Diseña y Emprende.",
-  encuestaUrl: "https://forms.gle/XJScmUBVtbNdna8X8",
   precioImpresion: 35000,
   planes: [
     { id: "chispa", nombre: "Chispa", precio: 49900, impresiones: 2 },
@@ -53,9 +51,9 @@ export function validarConfig(
   const d = (entrada && typeof entrada === "object" ? entrada : {}) as Record<string, unknown>;
   const errores: Record<string, string> = {};
 
-  const enlace = (campo: string, obligatorio: boolean) => {
+  const enlace = (campo: string) => {
     const v = texto(d[campo]);
-    if (!v && !obligatorio) return "";
+    if (!v) return "";
     if (!esHttps(v)) errores[campo] = "Escribe un enlace completo que empiece por https://";
     return v;
   };
@@ -86,12 +84,11 @@ export function validarConfig(
   });
 
   const config: SiteConfig = {
-    instagram: enlace("instagram", false),
-    facebook: enlace("facebook", false),
-    tiktok: enlace("tiktok", false),
+    instagram: enlace("instagram"),
+    facebook: enlace("facebook"),
+    tiktok: enlace("tiktok"),
     whatsappNumero,
     whatsappMensaje: texto(d.whatsappMensaje).slice(0, 500),
-    encuestaUrl: enlace("encuestaUrl", true),
     precioImpresion: entero("precioImpresion", d.precioImpresion, 0, 100_000_000),
     planes,
   };
