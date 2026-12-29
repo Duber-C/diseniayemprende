@@ -9,6 +9,7 @@ import {
 import {
   ajustarAlArea, calidad, capaDesdeArchivo, capaEjemplo, esquinas, exportar, FUENTES, LADO, mapaDe, MAX_MB, type Capa, type Punto,
 } from "@/lib/mockup";
+import { ideaDe } from "@/lib/ideas";
 import { COLORES, EJEMPLOS, productoDe, PRODUCTOS, type ProductoId } from "@/lib/products";
 import { useConfig } from "./config";
 import { Dialogo } from "./dialogo";
@@ -23,8 +24,9 @@ export function Editor() {
   const params = useSearchParams();
   const idGuardado = params.get("diseno");
   const pedido = params.get("producto");
-  const ruta = `${idGuardado}|${pedido}`;
-  const [carga, setCarga] = useState<{ ruta: string; n: number; inicial: Trabajo } | null>(null);
+  const idea = params.get("idea");
+  const ruta = `${idGuardado}|${pedido}|${idea}`;
+  const [carga, setCarga] = useState<{ ruta: string; n: number; inicial: Trabajo; previas?: Capa[] } | null>(null);
 
   useEffect(() => {
     let vigente = true;
@@ -35,34 +37,46 @@ export function Editor() {
       } else if (pedido && t?.disenoId) {
         t = undefined; // ese borrador ya está guardado en la cuenta: aquí empieza uno nuevo
       }
+      const elegida = idGuardado ? undefined : ideaDe(idea);
+      // Si el borrador ya viene de esta idea, se conserva: así una recarga no borra los cambios.
+      if (elegida && (t?.idea !== elegida.id || t.disenoId)) {
+        const previas = t?.disenoId ? [] : (t?.capas ?? []);
+        const capas = elegida.capas.map((c) => ({ ...c, id: nuevoId() }));
+        const inicial = { producto: elegida.producto, color: elegida.color, capas, idea: elegida.id };
+        if (vigente) setCarga((x) => ({ ruta, n: (x?.n ?? 0) + 1, inicial, previas }));
+        return;
+      }
       const p = productoDe(pedido ?? t?.producto);
       const capas = await Promise.all((t?.capas ?? []).map((c) => ajustarAlArea(c, p.area).catch(() => c)));
       if (!vigente) return;
-      const inicial = { producto: p.id, color: t?.producto === p.id ? t.color : p.colorInicial, capas, disenoId: idGuardado ?? t?.disenoId };
+      const inicial = { producto: p.id, color: t?.producto === p.id ? t.color : p.colorInicial, capas, disenoId: idGuardado ?? t?.disenoId, idea: t?.idea };
       setCarga((x) => ({ ruta, n: (x?.n ?? 0) + 1, inicial }));
     };
     void cargar();
     return () => {
       vigente = false;
     };
-  }, [ruta, idGuardado, pedido]);
+  }, [ruta, idGuardado, pedido, idea]);
 
   if (carga?.ruta !== ruta) return <p className="contenedor min-h-[80vh] py-16 text-lg">Abriendo el editor…</p>;
-  return <Mesa key={carga.n} inicial={carga.inicial} />;
+  return <Mesa key={carga.n} inicial={carga.inicial} previas={carga.previas} />;
 }
 
-function Mesa({ inicial }: { inicial: Trabajo }) {
+/** `previas`: lo que había en el borrador antes de abrir una idea; se recupera con Deshacer. */
+function Mesa({ inicial, previas = [] }: { inicial: Trabajo; previas?: Capa[] }) {
   const config = useConfig();
   const router = useRouter();
   const demo = useDemo();
   const [productoId, setProductoId] = useState<ProductoId>(inicial.producto);
   const [color, setColor] = useState(inicial.color);
   const [capas, setCapas] = useState<Capa[]>(inicial.capas);
-  const [pasado, setPasado] = useState<Capa[][]>([]);
+  const [pasado, setPasado] = useState<Capa[][]>(previas.length ? [previas] : []);
   const [disenoId, setDisenoId] = useState(inicial.disenoId);
   const [activa, setActiva] = useState<string | null>(null);
   const [resultado, setResultado] = useState(false);
-  const [aviso, setAviso] = useState<{ tipo: "error" | "ok"; texto: string } | null>(null);
+  const [aviso, setAviso] = useState<{ tipo: "error" | "ok"; texto: string; enlace?: boolean } | null>(
+    previas.length ? { tipo: "ok", texto: "Abrimos la idea. Toca Deshacer para recuperar el diseño que tenías." } : null,
+  );
   const [arrastrando, setArrastrando] = useState(false);
   const [ventana, setVentana] = useState<"pedido" | "limite" | "nuevo" | null>(null);
   const [paraPedir, setParaPedir] = useState<Diseno | null>(null);
@@ -75,14 +89,14 @@ function Mesa({ inicial }: { inicial: Trabajo }) {
   // Borrador automático: sobrevive a recargas y al paso por la membresía.
   const pendiente = useRef<Trabajo | null>(null);
   useEffect(() => {
-    const trabajo = { producto: productoId, color, capas, disenoId };
+    const trabajo = { producto: productoId, color, capas, disenoId, idea: inicial.idea };
     pendiente.current = trabajo;
     const t = setTimeout(() => {
       pendiente.current = null;
       void guardarTrabajo(BORRADOR, trabajo).catch(() => null);
     }, 400);
     return () => clearTimeout(t);
-  }, [productoId, color, capas, disenoId]);
+  }, [productoId, color, capas, disenoId, inicial.idea]);
   useEffect(
     () => () => {
       if (pendiente.current) void guardarTrabajo(BORRADOR, pendiente.current).catch(() => null);
@@ -355,7 +369,7 @@ function Mesa({ inicial }: { inicial: Trabajo }) {
           {aviso && (
             <p role={aviso.tipo === "error" ? "alert" : "status"} className={`rounded-xl px-4 py-3 font-medium ${aviso.tipo === "error" ? "bg-error text-white" : "bg-lila"}`}>
               {aviso.texto}{" "}
-              {aviso.tipo === "ok" && <Link href="/mi-cuenta" className="underline">Ver en mi cuenta</Link>}
+              {aviso.enlace && <Link href="/mi-cuenta" className="underline">Ver en mi cuenta</Link>}
             </p>
           )}
           <button
@@ -372,7 +386,7 @@ function Mesa({ inicial }: { inicial: Trabajo }) {
             Mandar a imprimir
           </button>
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" className="boton boton-borde px-3" onClick={async () => (await guardar()) && setAviso({ tipo: "ok", texto: "Diseño guardado." })}>
+            <button type="button" className="boton boton-borde px-3" onClick={async () => (await guardar()) && setAviso({ tipo: "ok", texto: "Diseño guardado.", enlace: true })}>
               Guardar diseño
             </button>
             <button type="button" disabled={!capas.length} className="boton px-3 hover:bg-lila-claro" onClick={() => setVentana("nuevo")}>

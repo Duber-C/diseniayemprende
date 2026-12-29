@@ -70,7 +70,7 @@ export const ahora = () => Date.now();
 export const nuevoId = () => crypto.randomUUID().slice(0, 8);
 
 // ---------- borradores (IndexedDB, porque las fotos no caben en localStorage) ----------
-export type Trabajo = { producto: ProductoId; color: string; capas: Capa[]; disenoId?: string };
+export type Trabajo = { producto: ProductoId; color: string; capas: Capa[]; disenoId?: string; idea?: string };
 
 function tienda<T>(modo: IDBTransactionMode, usar: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   return new Promise((ok, mal) => {

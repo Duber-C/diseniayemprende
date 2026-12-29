@@ -34,4 +34,5 @@ Sin Supabase, la configuración, la encuesta y sus respuestas se guardan en `.da
 - `lib/mockup.ts`: motor que imprime el diseño siguiendo la curva y las sombras del producto.
 - `lib/config.ts`: valores iniciales y validación de lo que se edita en `/admin`.
 - `lib/encuesta.ts`: preguntas iniciales y validación de la encuesta.
+- `lib/ideas.ts`: ideas de la sección "Inspírate"; cada una se abre en el editor.
 - `public/mockups`: foto base y mapa de sombras de cada producto (1000 × 1000).
